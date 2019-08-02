@@ -45,6 +45,24 @@ Default locale: en_US, platform encoding: UTF-8
 OS name: "linux", version: "4.15.0-55-generic", arch: "amd64", family: "unix"
 ```
 
+### step.7 修改maven镜像源默认为aliyun
+1. 在/home目录下生成maven/repository文件夹（可不修改）。注意：如果默认注释请释放注释
+```
+<localRepository>maven/repository</localRepository>
+```
+
+2. 修改源（一般用阿里云）
+```
+  <mirrors>
+    <mirror>
+      <id>nexus-aliyun</id>
+      <mirrorOf>central</mirrorOf>
+      <name>Nexus aliyun</name>
+      <url>http://maven.aliyun.com/nexus/content/groups/public</url>
+    </mirror>
+  </mirrors>
+```
+
 ## 坑
 把export 写在 /etc/profile 或写在 /etc/profile.d/下 ，重启终端后，变量会失效
 
