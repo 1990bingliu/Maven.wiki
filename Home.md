@@ -34,3 +34,18 @@ export PATH=$PATH:$M2_HOME/bin
 ```
 source /etc/profile
 ```
+
+### step.6 查看maven安装情况
+```
+mvn -v
+Apache Maven 3.6.1 (d66c9c0b3152b2e69ee9bac180bb8fcc8e6af555; 2019-04-05T03:00:29+08:00)
+Maven home: /opt/maven/apache-maven-3.6.1
+Java version: 1.8.0_201, vendor: Oracle Corporation, runtime: /usr/lib/jvm/java-8-oracle/jre
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "4.15.0-55-generic", arch: "amd64", family: "unix"
+```
+
+## 坑
+把export 写在 /etc/profile 或写在 /etc/profile.d/下 ，重启终端后，变量会失效
+
+网上说写在`~/.bashrc` 或写在 `/etc/bash.bashrc`，虽然可以，但是，不知道为什么前终端前面的提示文会变成白色很不爽。
