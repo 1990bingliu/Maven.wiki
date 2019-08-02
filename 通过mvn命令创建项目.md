@@ -56,6 +56,12 @@ cd my-app
 mvn package
 ```
 
+### 运行项目
+```
+cd my-app
+java -cp target/my-app-1.0-SNAPSHOT.jar com.mycompany.app.App 
+```
+
 ### 
 ## 常用的指令
 
