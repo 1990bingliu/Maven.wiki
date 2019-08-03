@@ -150,6 +150,16 @@ src/main/webapp/WEB-INF/web.xml文件
 </project>
 ```
 
+解释
+```
+<version> 常用的RC, alpha, beta, SNAPSHOT。在这里SNAPSHOT表示当前项目处在一个开发的阶段
+<packaging> 该工程需要生成jar包
+<properties> 定义了一可重用的变量 
+<dependencies> 在这里各种定义依赖，定义的依赖在哪里呢？去哪里找呢这些依赖定义的代码呢？
+```
+
+
+
 ### 打包项目
 ```
 cd my-app
