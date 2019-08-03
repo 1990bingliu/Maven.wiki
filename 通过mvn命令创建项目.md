@@ -195,14 +195,27 @@ import （在 Maven 2.0.9 或更高版本中可用）
 
 ### 打包项目
 ```
-cd my-app
+cd app
 mvn package
 ```
+打包完成后，自动生成`target`目录
+```
+ls -l app/target/
+-rw-rw-r-- 1 bing bing 2496 8月   3 17:40 app-1.0-SNAPSHOT.jar
+drwxrwxr-x 3 bing bing 4096 8月   3 17:40 classes
+drwxrwxr-x 3 bing bing 4096 8月   3 17:40 generated-sources
+drwxrwxr-x 3 bing bing 4096 8月   3 17:40 generated-test-sources
+drwxrwxr-x 2 bing bing 4096 8月   3 17:40 maven-archiver
+drwxrwxr-x 3 bing bing 4096 8月   3 17:40 maven-status
+drwxrwxr-x 2 bing bing 4096 8月   3 17:40 surefire-reports
+drwxrwxr-x 3 bing bing 4096 8月   3 17:40 test-classes
+```
+`app-1.0-SNAPSHOT.jar` 为生成的目标jar
 
 ### 运行项目
 ```
-cd my-app
-java -cp target/my-app-1.0-SNAPSHOT.jar com.mycompany.app.App 
+cd app
+java -cp target/app-1.0-SNAPSHOT.jar bing.com.App 
 ```
 
 ### 生成网站
