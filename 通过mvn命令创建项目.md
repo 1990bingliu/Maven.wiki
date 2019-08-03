@@ -36,10 +36,6 @@
 3) Site LifeCycle    # 生成项目报告，站点，发布站点
 ```
 
-
-
-
-
 ## ubuntu下通过mvn命令创建maven项目
 
 ### 1) 生成Java SE项目
