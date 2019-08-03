@@ -18,6 +18,15 @@
 
 ```
 
+## 常用的maven命令
+* `mvn clean`          # 清理
+* `mvn compile`        # 编译主程序 
+* `mvn test-compile`   # 编译单元测试程序
+* `mvn test`           # 执行单元测试
+* `mvn package`        # 打包
+* `mvn install`        # 安装
+
+
 ## ubuntu下通过mvn命令创建maven项目
 
 ### 1) 生成Java SE项目
