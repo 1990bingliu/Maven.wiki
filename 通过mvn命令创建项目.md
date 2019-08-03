@@ -74,7 +74,7 @@ src/main/webapp/index.jsp文件
 src/main/webapp/WEB-INF/web.xml文件
 ```
 
-### pom.xml文件
+### 生成的pom.xml文件
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 
@@ -150,14 +150,38 @@ src/main/webapp/WEB-INF/web.xml文件
 </project>
 ```
 
+
+
 解释
 ```
 <version> 常用的RC, alpha, beta, SNAPSHOT。在这里SNAPSHOT表示当前项目处在一个开发的阶段
 <packaging> 该工程需要生成jar包
 <properties> 定义了一可重用的变量 
-<dependencies> 在这里各种定义依赖，定义的依赖在哪里呢？去哪里找呢这些依赖定义的代码呢？
+<dependencies> 在这里各种定义依赖
+<dependency> 具体的依赖包含groupid、artifactld、verison、scope、type（为jar时，可隐藏，war时必须显示声明）
+<scope> 会影响传送依赖，表何时会用上该依赖，默认为compile
 ```
 
+关于scope的可选值有
+```
+compile 
+当 scope 未指定时的默认值，在编译，测试，运行时都需要，在所有的类路径都是可用的。
+
+provided 
+类似 compile，表示你希望在运行时由 JDK 或者容器去提供这些依赖。例如，当构建一个 web 项目的时候，我们会设置 Servlet API 相关的依赖的 scope 为 provided，因为这些类应该由容器提供。
+
+runtime 
+表示依赖在项目运行时需要被使用。
+
+test 
+表示依赖在测试的时候需要被使用。
+
+system 
+类似于 provided，但是本地依赖，有时候我们用到一些远程仓库中没有的依赖，就需要使用这个 scope，表示使用本地的依赖。
+
+import （在 Maven 2.0.9 或更高版本中可用） 
+此 scope 仅支持 pom 文件中 type 配置为 pom 的依赖，并只能在 <dependencyManagement> 中使用。相当于引入依赖管理。
+```
 
 
 ### 打包项目
