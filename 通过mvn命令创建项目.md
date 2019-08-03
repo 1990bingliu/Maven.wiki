@@ -38,34 +38,116 @@
 
 ## ubuntu下通过mvn命令创建maven项目
 
-### 1) 生成Java SE项目
-```
-mvn archetype:generate -DgroupId=com.wber -DartifactId=javase
-```
-参数说明
-```
--DgroupId     #这个名会作为package名，就是java文件中顶部的那名 package命令
--DartifactId  #这个名将被作为maven项目的文件夹根目录名
-
-注：上面mvn执行后，将创建一个文件夹名叫“javase”的maven项目，而默认的类包名为com.wber
-当代码开发完成后，使用mvn package后，将生成一个jar,若com.wber下创建了一个叫Hello.java的类
-则如，需要运行该jar的Hello类，则应该是这样:
-java -cp ".jar" com.wber.Hello
-```
-
-
-### 2) 生成web项目
+###  生成web项目
 ```
 mvn archetype:generate \
-  -DgroupId=com.mycompany.app \
-  -DartifactId=my-app \
+  -DgroupId=bing.com \
+  -DartifactId=app \
   -DarchetypeArtifactId=maven-archetype-quickstart \
   -DinteractiveMode=false
 ```
 参数说明
 ```
--DgroupId
--DartifactId
+-DgroupId              #这个名会作为默认的package名，就是java文件中顶部的那名 package命令
+-DartifactId           #这个名将被作为maven项目的文件夹根目录名
+-DarchetypeArtifactId  #模板原型 见下文
+-DinteractiveMode      #是否禁用交互的模式来创建工程，若已确认了前面的参数，可以不需要交互式创建
+注：上面mvn执行后，将创建一个文件夹名叫“app”的maven项目，而默认的类包名为bing.com
+当代码开发完成后，使用mvn package后，将生成一个jar,若bing.com下创建了一个叫Hello.java的类
+则如，需要运行该jar的Hello类，则应该是这样:
+java -cp ".jar" bing.com.Hello
+```
+
+archetype的常用模板原型
+```
+1，maven-archetype-quickstart
+默认的Archetype,基本内容包括：
+一个包含junit依赖声明的pom.xml
+src/main/java主代码目录及一个名为App的类
+src/test/java测试代码目录及一个名为AppTest的测试用例
+
+2，maven-archetype-webapp
+一个最简单的Maven war项目模板，当需要快速创建一个Web应用的时候可以使用它。生成的项目内容包括：
+一个packaging为war且带有junit依赖声明的pom.xml
+src/main/webapp/目录
+src/main/webapp/index.jsp文件
+src/main/webapp/WEB-INF/web.xml文件
+```
+
+### pom.xml文件
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>bing.com</groupId>
+  <artifactId>app</artifactId>
+  <version>1.0-SNAPSHOT</version>
+
+  <name>app</name>
+  <!-- FIXME change it to the project's website -->
+  <url>http://www.example.com</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.7</maven.compiler.source>
+    <maven.compiler.target>1.7</maven.compiler.target>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.11</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.1.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.0.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.8.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>2.22.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>3.0.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>2.5.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>2.8.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-site-plugin</artifactId>
+          <version>3.7.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-project-info-reports-plugin</artifactId>
+          <version>3.0.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
 ```
 
 ### 打包项目
