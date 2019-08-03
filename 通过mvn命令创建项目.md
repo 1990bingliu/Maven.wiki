@@ -14,7 +14,7 @@
   |  |--classes
   |  |--test-classes
   |
-  |-pom.xml
+  |-pom.xml                # Project Object Model 项目对象模式
 
 ```
 
