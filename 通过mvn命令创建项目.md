@@ -183,6 +183,15 @@ import （在 Maven 2.0.9 或更高版本中可用）
 此 scope 仅支持 pom 文件中 type 配置为 pom 的依赖，并只能在 <dependencyManagement> 中使用。相当于引入依赖管理。
 ```
 
+** 关于`<dependencyManagement>` 与 `<pluginManagement>` **
+子项目默认可以继承你的POM，但是，有时各别子项目不需要引用怎么处理呢？可以在父项目中使用上面说的managemet进行管理。
+
+怎么管理呢？在父POM中使用`<dependencyManagement>` 把 `<dependencies>` 框起来，这时只是声明（groupid\artifactld\verison），并不会引入。需要引用的子项目，只需在POM中只需直接使用在正常的<dependency>中声明`groupid`及`artifactld` 即可版本号则使用父的ependencyManagement中声明的版本。
+
+同理`pluginManagement`也一样。
+
+注：通常版本<version>3.2.1<version> 表允许其它版本，但最好是该版本，如需要强制使用则应这们`[3.2.1]`
+
 
 ### 打包项目
 ```
