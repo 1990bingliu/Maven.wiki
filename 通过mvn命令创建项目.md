@@ -26,6 +26,19 @@
 * `mvn package`        # 打包
 * `mvn install`        # 安装
 
+## 生命周期
+* clean > compile > test-compile > test > package > install > deploy
+* 无论执行该生命周期的那个阶段，前面的阶段都会按顺序执行
+* 三套常用的生命周期：
+```
+1) Clean LifeCycle   # 真正构建前，先清理
+2) Default LifeCycle # 核心的构建部分：编译，测试，打包，安装，部署等
+3) Site LifeCycle    # 生成项目报告，站点，发布站点
+```
+
+
+
+
 
 ## ubuntu下通过mvn命令创建maven项目
 
