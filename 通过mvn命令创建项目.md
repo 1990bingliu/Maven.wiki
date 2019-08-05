@@ -19,12 +19,12 @@
 ```
 
 ## 常用的maven命令
-* `mvn clean`          # 清理
+* `mvn clean`          # 清理target中的目录文件
 * `mvn compile`        # 编译主程序 
 * `mvn test-compile`   # 编译单元测试程序
 * `mvn test`           # 执行单元测试
-* `mvn package`        # 打包
-* `mvn install`        # 安装
+* `mvn package`        # 打包，生成目标文件到target
+* `mvn install`        # 安装，把项目打包好，安装到`~/.2m/repository`，别的项目就可通过`POM.xml`引用。
 
 ## 生命周期
 * clean > compile > test-compile > test > package > install > deploy
