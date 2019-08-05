@@ -15,5 +15,5 @@ step.1 下载依赖jar `Hello-1.0.1.jar` 到 `~/Downloads/Hello-1.0.1.jar`
 
 step.2 使用 `mvn install:install-file`命令
 ```
-mvn install:install-file -DgroupId=ccom.fasterxml.jackson.core -DartifactId=jackson-core Dversion=2.6.5 -Dpackaging=jar -Dfile=~/Downloads/jackson-core-2.6.5.jar
+mvn install:install-file -DgroupId=bing.com -DartifactId=hello Dversion=1.0.1 -Dpackaging=jar -Dfile=~/Downloads/hello-1.0.1.jar
 ```
